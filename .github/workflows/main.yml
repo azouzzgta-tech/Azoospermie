@@ -102,7 +102,7 @@ jobs:
           wkoXlCtooSgEtdMXaQbvp/BpggyBGRaC9rF0yWh4ajRhInw8OfxBNxeq7gvgWz+6Ja2U+r8Xmj8BiQXFNoDyGQqBl9KooziwelaKHesmtmPV21D10dnx4cVx
           ofIfUA4lU0nPD92JH/ignlHaqFqXbRP8dTNtKARIVeCzeqYGlqUbO0j98RkggMOTd/8W27nPuDACZSOkLgK+Xxwf/Vp7IwYwoNqJC9oHJhkyXmOjqKlxAV13
           lUUxTiDtMI61X0/7IOzwkIIxGYyJ1GEUeGTQzslcUxrAlAxEP0X7M9N8rNRPNZy2KQxzFILRAjb6gVT30RSLpIiMNB9bRRPl2dqHSHOnWTQBPTfQ+mDJpjF+
-          90OwEB5k4I5egkpZAIdEUbHI0f2FquXi8PtjmPLn7w9PTrTXMH7fK6VykU/IXH+g+ElLDQLye6hTA+aFQeR6bOZnwAoN7OcD04pVDLKfVcWDYs+yPXFjw+iG
+90OwEB5k4I5egkpZAIdEUbHI0f2FquXi8PtjmPLn7w9PTrTXMH7fK6VykU/IXH+g+ElLDQLye6hTA+aFQeR6bOZnwAoN7OcD04pVDLKfVcWDYs+yPXFjw+iG
           ltezfDAKJFLwVjfKqClEyGQe6NprmAEtUPSVry1dNy1UyyFo7RPEFaz9LYkJ/XrTBOzunWdgqYxtEDTdrOsga6dv3568+wByZtq/i/zQ0HOJWzkQSlJN+QD2
           pZqFZ4tJPys+E3wysfP4tCJDSoDJpJ8Vn/sMikz+XVWeEZDJvysyDAjimPSz4vOkAGNMepGZ5iUbLa0d2PsifFVc+WWC+vn45Oj0/bF2fnzx6WPJ8PkZYbl0
           Kabgb8D8ISOotOU5uRCKCDuf9zjFAVVewRPozJQQgMA5Cs4c4MpAzmmRKwilRIoSDEpjApbWqcnq38J7rYjByDqBloWeBW5fBKhmIDdhyFqHXVJSiftb9L2z
@@ -317,7 +317,7 @@ jobs:
           IVxh0jEEYw4AAEAmAAAYAAAAAAAAAAAAAACAActUAABzY3JpcHRzL1NldHVwLVJlbW90ZS5wczFQSwUGAAAAAAkACQBuAgAAZGMAAAAA
           '@
           $zip = Join-Path $env:RUNNER_TEMP "techdecode-desktop.zip"
-          IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String($payload))
+          [IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String($payload))
           if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() -ne "46797ae3928a7fb6e365f158f264208b41917e8f4e955b9ae025e452233f10a0") { throw "Bundled desktop checksum mismatch." }
           Expand-Archive -LiteralPath $zip -DestinationPath $env:GITHUB_WORKSPACE -Force
           Remove-Item $zip -Force
